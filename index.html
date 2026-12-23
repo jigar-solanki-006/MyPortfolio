@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jigar Solanki, web application developer</title>
+<meta name="claude:search" content="Portfolio of Jigar Solanki, a .NET Core, Angular and React developer. Visitors can read his services, filter past projects by technology and contact him.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--ink:#132042;--mute:#53607f;--line:#d3d9e8;--hi:#ffb224;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1730;--ink:#eef1fa;--mute:#a5b0cf;--line:#2b3760}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1730;--ink:#eef1fa;--mute:#a5b0cf;--line:#2b3760}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:24px 20px 56px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(2.5rem,8vw,4.8rem);font-weight:800;letter-spacing:-.02em;margin-top:40px}
+h2{font-size:1.8rem;margin-top:64px}
+h3{font-size:1.15rem;margin:0}
+p{max-width:64ch;margin:0 0 14px}
+small,.m{color:var(--mute)}
+a.btn{display:inline-block;padding:11px 20px;margin:6px 8px 0 0;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+a.btn.main{background:var(--hi);border-color:var(--hi);color:#132042}
+.row{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:6px 24px}
+.row p{margin:0}
+button{font:inherit;font-size:1rem;background:none;color:var(--ink);border:1px solid var(--line);padding:5px 14px;margin:0 6px 8px 0;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<img src="photo.jpg" alt="Jigar Solanki" onerror="this.remove()" style="display:block;width:140px;height:140px;border-radius:50%;object-fit:cover;margin-bottom:16px">
+<strong id="name"></strong>
+<h1 id="headline"></h1>
+<p id="intro"></p>
+<div class="contact"></div>
+<h2>From first idea to long-term support</h2>
+<p>With over 7 years of experience, I take your software from requirements to launch and keep it growing. I adapt to your industry and your business.</p><div id="services"></div>
+<h2>Projects I’ve worked on</h2><div id="filters"></div><div id="projects"></div>
+<h2>Skills</h2><div id="skills"></div>
+<h2>Experience</h2><div id="jobs"></div>
+<h2>Tell me what you need</h2>
+<p>Send a short description of your project. We can discuss scope, timeline and cost.</p>
+<div class="contact"></div>
+</main>
+<script>
+/* ===== EDIT ONLY THIS PART TO UPDATE YOUR SITE ===== */
+const SITE = {
+  name: "Jigar Solanki",
+  headline: "Web applications that run your business operations.",
+  intro: "I’m a full-stack developer in Gandhinagar with over 7 years of experience in .NET Core, Angular and React. I speak English, Hindi and Gujarati.",
+  email: "jigarsolanki006@gmail.com",
+  whatsapp: "919586720818",
+  services: [
+    ["Plan and design", "I turn your requirements into a clear solution, with the architecture and database design behind it."],
+    ["Build and launch", "Complete web applications, including front end, back end, database, reports and deployment."],
+    ["Maintain and support", "I look after your live system, resolve issues and keep it running reliably."],
+    ["Improve and scale", "New features, better performance and room to grow as your users and data increase."]
+  ],
+  // [name, description, technologies]
+  projects: [
+    ["Trade Partners", "Trade platform connecting vendors and clients.", "Angular, .NET Core, DevExpress"],
+    ["Bet Hubs", "Responsive betting application with SQL and Redis caching.", "React, .NET Core, SQL, Redis, MongoDB"],
+    ["Acculims", "Laboratory management and tracking.", ".NET Core, MVC, MySQL"],
+    ["Edo", "Led development of a user-friendly web application.", "Angular, React, .NET Core, SQL"],
+    ["OMS & EMS", "Operations management across departments.", "AngularJS, .NET, SQL"],
+    ["Aurum Pharma", "Pharmaceutical management and client reporting.", "React, .NET Core, SQL"],
+    ["Kaplan", "Admissions portal for reviewing applications.", "Angular, .NET Core, SQL"],
+    ["SGTech", "Resource planning with real-time analytics.", "React, .NET Core, SQL"],
+    ["SCAL", "Management platform for operational visibility.", "React, .NET Core, SQL"],
+    ["Gujarat Council of Ayurved and Unani", "Online platform for managing services and resources.", ".NET Framework 4.6.2 Web Forms, SQL, RDLC, SSRS, Crystal Reports"],
+    ["Gujarat Finance Budget 2026-27", "Financial management system for budget planning.", "MVC, .NET Core, PostgreSQL"],
+    ["Scope", "Scope and timeline tracking for government initiatives.", "MVC, .NET Core, SQL"],
+    ["TAT Requirement", "Attendance tracking for government employees.", "MVC, .NET Core, SQL"],
+    ["Gujarat Gas PNG", "Customer service platform for PNG operations.", "MVC, .NET Core, SQL"],
+    ["Gujarat Gas CNG", "CNG service management.", "MVC, .NET Core, SQL"],
+    ["Gujarat Health Establishments", "Central system for patient records and services.", "MVC, .NET Core, SQL"]
+  ],
+  skills: [
+    ["Back end", "C#, ASP.NET, ASP.NET MVC, .NET Core, Entity Framework"],
+    ["Front end", "Angular, React, JavaScript, jQuery, HTML5, DevExpress"],
+    ["Data", "SQL, MySQL, PostgreSQL, MongoDB, CouchDB, Redis, database management"],
+    ["Delivery and reporting", "CI/CD pipelines, SSRS, RDLC, Crystal Reports"],
+    ["AI", "AI cloud services, Codex"]
+  ],
+  jobs: [
+    ["Guj Info Petro Ltd", "Software Developer, Jun 2024 to present"],
+    ["MolTech Solution", "Senior Developer and Team Leader, Oct 2021 to May 2024"],
+    ["BrillBrains Technolabs", "Senior Software Developer, Aug 2020 to Oct 2021"],
+    ["Sanelib Solutions", "Junior Software Developer, Mar 2020 to Jul 2020"],
+    ["MindGears Technology", "Junior Software Developer, Mar 2019 to Mar 2020"],
+    ["Education", "Master of Computer Applications, Grow More Institute"]
+  ]
+};
+/* ===== END OF EDITABLE PART ===== */
+
+const $ = id => document.getElementById(id);
+const row = ([a, b, c]) => `<div class="row"><h3>${a}</h3><div><p>${b}</p>${c ? `<small>${c}</small>` : ""}</div></div>`;
+["name","headline","intro"].forEach(k => $(k).textContent = SITE[k]);
+["services","skills","jobs"].forEach(k => $(k).innerHTML = SITE[k].map(row).join(""));
+document.querySelectorAll(".contact").forEach(el => el.innerHTML =
+  `<a class="btn main" target="_blank" rel="noopener" href="https://wa.me/${SITE.whatsapp}">Message on WhatsApp</a><a class="btn" href="mailto:${SITE.email}">Email me</a><p class="m">${SITE.email} · +${SITE.whatsapp}</p>`);
+function show(tag) {
+  $("projects").innerHTML = SITE.projects.filter(p => tag === "All" || p[2].split(", ").includes(tag)).map(row).join("");
+  [...$("filters").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === tag));
+}
+["All","Angular","React","MVC",".NET Core"].forEach(t => {
+  const b = document.createElement("button");
+  b.textContent = t; b.onclick = () => show(t); $("filters").append(b);
+});
+show("All");
+</script>
+</body>
+</html>
